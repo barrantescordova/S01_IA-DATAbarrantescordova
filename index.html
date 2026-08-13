@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de IA y Big Data en la Comunicación — Semana 1</title>
+<style>
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-bg-strong: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --accent-1: #7b5cff;
+  --accent-2: #ff5ca8;
+  --accent-3: #36e2d3;
+  --accent-4: #ffb55a;
+  --accent-5: #6ee7ff;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #0d0a26;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ====== Background ====== */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(135deg, #1a0b3a 0%, #2d1055 35%, #3b1364 60%, #0a1f4d 100%);
+}
+
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: float 22s ease-in-out infinite;
+}
+
+.orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #7b5cff 0%, transparent 70%); top: -120px; left: -120px; }
+.orb-2 { width: 460px; height: 460px; background: radial-gradient(circle, #ff5ca8 0%, transparent 70%); top: 25%; right: -120px; animation-delay: -7s; }
+.orb-3 { width: 420px; height: 420px; background: radial-gradient(circle, #36e2d3 0%, transparent 70%); bottom: 8%; left: 18%; animation-delay: -14s; }
+.orb-4 { width: 360px; height: 360px; background: radial-gradient(circle, #ffb55a 0%, transparent 70%); top: 58%; right: 22%; animation-delay: -10s; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+section { padding: 100px 0; position: relative; }
+
+.section-tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-3);
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.section-intro {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 760px;
+  margin-bottom: 50px;
+}
+
+/* ====== Glass card ====== */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--shadow);
+}
+
+/* ====== HERO ====== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+}
+
+.hero-content { max-width: 980px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 100px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+
+.hero-eyebrow .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent-3);
+  box-shadow: 0 0 12px var(--accent-3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, #ffffff 0%, #c8b5ff 40%, #ff9ecf 70%, #7df5e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h1 .small {
+  display: block;
+  font-size: 0.4em;
+  font-weight: 600;
+  margin-top: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffe1ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0;
+}
+
+.hero-question {
+  font-size: clamp(24px, 3.5vw, 38px);
+  font-weight: 700;
+  margin-top: 44px;
+  margin-bottom: 36px;
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.hero-question .chip {
+  display: inline-block;
+  padding: 6px 18px;
+  margin: 0 6px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-style: normal;
+}
+
+.hero-question .chip.am { background: linear-gradient(135deg, rgba(123,92,255,0.4), rgba(255,92,168,0.3)); border-color: rgba(255,255,255,0.3); }
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 8px 24px rgba(123, 92, 255, 0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(123, 92, 255, 0.7);
+}
+
+.hero-scroll {
+  margin-top: 80px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ====== Definition ====== */
+.definition-card {
+  padding: 56px;
+  position: relative;
+}
+
+.definition-card .quote-mark {
+  font-size: 130px;
+  line-height: 0.6;
+  font-family: Georgia, serif;
+  position: absolute;
+  top: 40px; left: 36px;
+  color: var(--accent-2);
+  opacity: 0.35;
+}
+
+.definition-text {
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.5;
+  font-weight: 400;
+  margin-top: 50px;
+  color: var(--text-primary);
+}
+
+.definition-text strong {
+  color: var(--accent-3);
+  font-weight: 600;
+}
+
+.definition-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.tag {
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ====== Timeline ====== */
+.timeline { position: relative; padding: 20px 0; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 32px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-1) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 90px;
+  margin-bottom: 32px;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: 22px;
+  top: 14px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(13,10,38,0.8);
+  border: 2px solid var(--accent-3);
+  box-shadow: 0 0 18px var(--accent-3);
+  z-index: 1;
+}
+
+.timeline-card { padding: 22px 28px; }
+
+.timeline-era {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-4);
+  margin-bottom: 6px;
+}
+
+.timeline-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.timeline-desc { font-size: 15px; color: var(--text-secondary); }
+
+/* ====== Comparison grid ====== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.compare-card {
+  padding: 36px 28px;
+  transition: transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.compare-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.compare-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent-1), var(--accent-5)); }
+.compare-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-4), #ffd966); }
+.compare-card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent-3), var(--accent-5)); }
+.compare-card:nth-child(4)::before { background: linear-gradient(90deg, var(--accent-2), var(--accent-1)); }
+
+.compare-card:hover { transform: translateY(-6px); }
+
+.compare-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.08);
+  font-size: 26px;
+}
+
+.compare-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+
+.compare-card .subtitle {
+  font-size: 13px;
+  color: var(--accent-3);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.compare-card p { font-size: 14px; color: var(--text-secondary); }
+
+/* ====== Apps grid ====== */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.app-card {
+  padding: 30px 24px;
+  transition: all 0.3s;
+}
+
+.app-card:hover {
+  transform: translateY(-6px);
+  background: var(--glass-bg-strong);
+}
+
+.app-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, rgba(123, 92, 255, 0.35), rgba(255, 92, 168, 0.2));
+  font-size: 22px;
+}
+
+.app-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.app-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+/* ====== Tools grid ====== */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.tool-card {
+  padding: 32px 28px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  background: var(--glass-bg-strong);
+  border-color: rgba(255,255,255,0.28);
+}
+
+.tool-card .tool-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent-3);
+  margin-bottom: 12px;
+}
+
+.tool-card .tool-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.tool-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.tool-card .task { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
+
+.tool-card .example {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid var(--accent-4);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.tool-card .example strong {
+  color: var(--accent-4);
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+/* ====== Analytics ====== */
+.analytics-wrap {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+}
+
+.analytics-main { padding: 40px; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.metric {
+  padding: 22px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.metric .metric-num {
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-3), var(--accent-1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metric .metric-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.privacy-note {
+  padding: 32px;
+  background: rgba(255, 92, 168, 0.1);
+  border: 1px solid rgba(255, 92, 168, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.privacy-note .note-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.privacy-note p { font-size: 14px; color: var(--text-secondary); }
+
+/* ====== Risks ====== */
+.risks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.risk-card {
+  padding: 28px;
+  border: 1px solid rgba(255, 92, 168, 0.25);
+  background: rgba(255, 92, 168, 0.08);
+  transition: transform 0.3s;
+}
+
+.risk-card:hover { transform: translateY(-4px); }
+
+.risk-card .risk-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.risk-card .risk-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 92, 168, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.risk-card h4 { font-size: 17px; font-weight: 700; }
+.risk-card .risk-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+
+.risk-card .rec {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(54, 226, 211, 0.1);
+  border-left: 3px solid var(--accent-3);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.risk-card .rec strong {
+  color: var(--accent-3);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* ====== Chatbot ====== */
+.chatbot-intro { padding: 40px; margin-bottom: 24px; }
+
+.chatbot-intro h3 { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.chatbot-intro p { font-size: 15px; color: var(--text-secondary); }
+
+.chatbot-demo {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-msg {
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  max-width: 82%;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  background: rgba(123, 92, 255, 0.25);
+  border: 1px solid rgba(123, 92, 255, 0.3);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: rgba(54, 226, 211, 0.18);
+  border: 1px solid rgba(54, 226, 211, 0.3);
+  border-bottom-right-radius: 4px;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.practice-card { padding: 32px; }
+.practice-card.good { border-left: 4px solid var(--accent-3); }
+.practice-card.bad { border-left: 4px solid var(--accent-2); }
+
+.practice-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.practice-head .practice-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.practice-card.good .practice-icon { background: rgba(54, 226, 211, 0.2); }
+.practice-card.bad .practice-icon { background: rgba(255, 92, 168, 0.2); }
+
+.practice-head h3 { font-size: 19px; font-weight: 700; }
+
+.practice-list { list-style: none; }
+
+.practice-list li {
+  padding: 12px 0;
+  padding-left: 28px;
+  position: relative;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.practice-list li:last-child { border-bottom: none; }
+
+.practice-card.good .practice-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0; top: 12px;
+  color: var(--accent-3);
+  font-weight: 700;
+}
+
+.practice-card.bad .practice-list li::before {
+  content: '✗';
+  position: absolute;
+  left: 0; top: 12px;
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+/* ====== Accessibility ====== */
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.access-card { padding: 32px 28px; }
+
+.access-card .access-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 181, 90, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.access-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.access-card p { font-size: 14px; color: var(--text-secondary); }
+
+/* ====== UNESCO ====== */
+.unesco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.unesco-card {
+  padding: 30px 22px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.unesco-card:hover { transform: translateY(-4px); }
+
+.unesco-num {
+  font-size: 38px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.unesco-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.unesco-card p { font-size: 13px; color: var(--text-secondary); }
+
+/* ====== Reflection ====== */
+.reflection { text-align: center; padding: 100px 24px; }
+
+.reflection-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 70px 50px;
+  position: relative;
+}
+
+.reflection-card .quote {
+  font-size: 80px;
+  font-family: Georgia, serif;
+  color: var(--accent-2);
+  opacity: 0.5;
+  line-height: 0.5;
+  margin-bottom: 30px;
+}
+
+.reflection-text {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  line-height: 1.4;
+  font-style: italic;
+  background: linear-gradient(135deg, #ffffff 0%, #c8b5ff 50%, #7df5e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.reflection-author {
+  margin-top: 36px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ====== Footer ====== */
+footer {
+  padding: 70px 24px 50px;
+  text-align: center;
+  position: relative;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 40px;
+}
+
+footer .footer-glass {
+  display: inline-block;
+  padding: 32px 60px;
+  border-radius: 24px;
+}
+
+footer .footer-name {
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #c8b5ff 50%, #ff9ecf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+footer .footer-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+footer .footer-meta {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  section { padding: 70px 0; }
+  .definition-card { padding: 40px 28px; }
+  .analytics-wrap, .practice-grid { grid-template-columns: 1fr; }
+  .timeline::before { left: 18px; }
+  .timeline-item { padding-left: 60px; }
+  .timeline-dot { left: 8px; }
+  .reflection-card { padding: 50px 28px; }
+}
+
+/* ====== Fade-in ====== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-layer"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Semana 1 · Fundamentos de IA y Big Data en la Comunicación
+      </div>
+      <h1>
+        Introducción a la Inteligencia Artificial
+        <span class="small">Conceptos, historia, aplicaciones y herramientas</span>
+      </h1>
+      <p class="hero-question">
+        <span class="chip">Humano</span> <span class="chip">IA</span> o <span class="chip am">¿ambos?</span>
+      </p>
+      <a href="#que-es" class="hero-cta">
+        Comenzar el recorrido
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="hero-scroll">Desliza para explorar</div>
+    </div>
+  </section>
+
+  <!-- ====== ¿Qué es la IA? ====== -->
+  <section id="que-es">
+    <div class="container">
+      <span class="section-tag">01 · Definición</span>
+      <h2 class="section-title">¿Qué es la inteligencia artificial?</h2>
+      <p class="section-intro">Una definición operativa para delimitar el campo, sin tecnicismos y con foco en lo que la IA realmente hace.</p>
+
+      <div class="glass definition-card fade-in">
+        <div class="quote-mark">"</div>
+        <p class="definition-text">
+          La inteligencia artificial agrupa a <strong>sistemas capaces de realizar tareas asociadas con el reconocimiento de patrones, la predicción, la generación de contenido o la toma de decisiones asistida</strong>, aprendiendo a partir de datos en lugar de seguir instrucciones explícitas escritas paso a paso.
+        </p>
+        <div class="definition-tags">
+          <span class="tag">Reconocimiento de patrones</span>
+          <span class="tag">Predicción</span>
+          <span class="tag">Generación de contenido</span>
+          <span class="tag">Toma de decisiones asistida</span>
+          <span class="tag">Basada en datos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Timeline ====== -->
+  <section id="historia">
+    <div class="container">
+      <span class="section-tag">02 · Historia</span>
+      <h2 class="section-title">Evolución histórica de la IA</h2>
+      <p class="section-intro">Más de setenta años de ideas, inviernos y renacimientos que nos trajeron hasta los modelos generativos actuales.</p>
+
+      <div class="timeline">
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="glass timeline-card">
+            <div class="timeline-era">Años 50</div>
+            <h3 class="timeline-title">Surgimiento del campo</h3>
+            <p class="timeline-desc">Turing, McCarthy y el taller de Dartmouth dan nombre a la "inteligencia artificial" y plantean la posibilidad de máquinas que piensen.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="glass timeline-card">
+            <div class="timeline-era">Años 70–80</div>
+            <h3 class="timeline-title">Desarrollo de los sistemas expertos</h3>
+            <p class="timeline-desc">Programas basados en reglas que emulan el razonamiento de especialistas en dominios acotados: diagnóstico, análisis químico, configuración.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="glass timeline-card">
+            <div class="timeline-era">Años 90–2000</div>
+            <h3 class="timeline-title">Expansión del aprendizaje automático</h3>
+            <p class="timeline-desc">Los algoritmos de machine learning desplazan al enfoque basado en reglas: las máquinas empiezan a aprender patrones a partir de ejemplos.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="glass timeline-card">
+            <div class="timeline-era">Años 2010</div>
+            <h3 class="timeline-title">Disponibilidad de grandes volúmenes de datos (Big Data)</h3>
+            <p class="timeline-desc">La explosión de datos digitales, la nube y el cómputo con GPUs permiten entrenar modelos profundos a escala sin precedentes.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="glass timeline-card">
+            <div class="timeline-era">2020 – hoy</div>
+            <h3 class="timeline-title">Auge reciente de la IA generativa</h3>
+            <p class="timeline-desc">Modelos capaces de crear texto, imagen, audio y video abren nuevas formas de colaboración humano-máquina en comunicación y diseño.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== No todo es IA ====== -->
+  <section id="no-todo-es-ia">
+    <div class="container">
+      <span class="section-tag">03 · Distinciones</span>
+      <h2 class="section-title">No todo es IA</h2>
+      <p class="section-intro">Cuatro categorías que conviven y se confunden. Saber diferenciarlas evita promesas falsas y decisiones equivocadas.</p>
+
+      <div class="comparison-grid">
+        <div class="glass compare-card fade-in">
+          <div class="compare-icon">🧠</div>
+          <h3>IA</h3>
+          <div class="subtitle">Inteligencia Artificial</div>
+          <p>Sistemas que realizan tareas cognitivas: reconocen patrones, predicen, generan o asisten decisiones a partir de datos.</p>
+        </div>
+
+        <div class="glass compare-card fade-in">
+          <div class="compare-icon">⚙️</div>
+          <h3>Automatización</h3>
+          <div class="subtitle">Reglas fijas · No siempre es IA</div>
+          <p>Ejecuta instrucciones definidas de antemano ("si pasa A, haz B"). Es eficiente, pero no aprende ni se adapta.</p>
+        </div>
+
+        <div class="glass compare-card fade-in">
+          <div class="compare-icon">📈</div>
+          <h3>Machine Learning</h3>
+          <div class="subtitle">Aprende patrones de los datos</div>
+          <p>Subcampo de la IA: el modelo descubre relaciones en los datos en lugar de recibirlas programadas explícitamente.</p>
+        </div>
+
+        <div class="glass compare-card fade-in">
+          <div class="compare-icon">🎨</div>
+          <h3>IA Generativa</h3>
+          <div class="subtitle">Crea contenido nuevo</div>
+          <p>Produce texto, imagen, audio o video originales a partir de lo aprendido en grandes colecciones de ejemplos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Aplicaciones ====== -->
+  <section id="aplicaciones">
+    <div class="container">
+      <span class="section-tag">04 · Aplicaciones</span>
+      <h2 class="section-title">Aplicaciones de la IA en comunicación y diseño</h2>
+      <p class="section-intro">Nueve usos que ya forman parte del flujo de trabajo de equipos de contenido, marketing y diseño.</p>
+
+      <div class="apps-grid">
+        <div class="glass app-card fade-in">
+          <div class="app-icon">🖼️</div>
+          <h4>Generación y edición de imágenes</h4>
+          <p>Crear visuales únicos o retocar fotografías en segundos, desde conceptos hasta entregables.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">✍️</div>
+          <h4>Redacción de textos</h4>
+          <p>Borradores, titulares y variantes de copy con velocidad para iterar más rápido.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">📊</div>
+          <h4>Análisis de datos</h4>
+          <p>Encontrar patrones e insights en grandes volúmenes de información de audiencia.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">🏷️</div>
+          <h4>Clasificación de contenidos</h4>
+          <p>Etiquetar y organizar material por tema, tono o sentimiento de forma automática.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">🎯</div>
+          <h4>Personalización de campañas</h4>
+          <p>Adaptar mensajes a segmentos específicos para mejorar relevancia y conversión.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">🎧</div>
+          <h4>Transcripción</h4>
+          <p>Convertir audio a texto con precisión cercana a la humana y en varios idiomas.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">🗣️</div>
+          <h4>Síntesis de voz</h4>
+          <p>Generar locuciones naturales en múltiples idiomas, acentos y tonos emocionales.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">💬</div>
+          <h4>Atención automatizada</h4>
+          <p>Responder consultas frecuentes en cualquier momento y derivar lo complejo a humanos.</p>
+        </div>
+        <div class="glass app-card fade-in">
+          <div class="app-icon">👥</div>
+          <h4>Análisis de audiencias</h4>
+          <p>Comprender comportamientos, intereses y tendencias para decisiones de contenido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Categorías de herramientas ====== -->
+  <section id="herramientas">
+    <div class="container">
+      <span class="section-tag">05 · Herramientas</span>
+      <h2 class="section-title">Categorías de herramientas de IA</h2>
+      <p class="section-intro">Ocho familias de herramientas según el tipo de tarea que apoyan. Cada una con un ejemplo concreto de uso profesional.</p>
+
+      <div class="tools-grid">
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">A · TEXTO</div>
+          <span class="tool-icon">📝</span>
+          <h3>Generación de contenido de texto</h3>
+          <p class="task">Apoya redacción, edición y reescritura de copy.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Borradores de newsletters y titulares A/B para una campaña de lanzamiento.
+          </div>
+        </div>
+
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">B · IMAGEN</div>
+          <span class="tool-icon">🎨</span>
+          <h3>Generación de imagen</h3>
+          <p class="task">Apoya la creación y edición visual de piezas.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Conceptos visuales y moodboards para explorar una identidad de marca.
+          </div>
+        </div>
+
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">C · AUDIO</div>
+          <span class="tool-icon">🔊</span>
+          <h3>Generación de audio</h3>
+          <p class="task">Apoya locución, música y diseño sonoro.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Versiones de un podcast en distintos idiomas para audiencias globales.
+          </div>
+        </div>
+
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">D · VIDEO</div>
+          <span class="tool-icon">🎬</span>
+          <h3>Generación de video</h3>
+          <p class="task">Apoya edición, animación y producción audiovisual.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Cortos promocionales con avatar y guion generados automáticamente.
+          </div>
+        </div>
+
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">E · CHAT</div>
+          <span class="tool-icon">🤖</span>
+          <h3>Asistentes conversacionales</h3>
+          <p class="task">Apoya atención y guía paso a paso al usuario.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Chatbot que orienta la inscripción a un curso respondiendo dudas en vivo.
+          </div>
+        </div>
+
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">F · DATOS</div>
+          <span class="tool-icon">📈</span>
+          <h3>Analítica de datos</h3>
+          <p class="task">Apoya la interpretación de métricas y señales.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Clasificación de comentarios por sentimiento para reportar percepción de marca.
+          </div>
+        </div>
+
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">G · FLUJOS</div>
+          <span class="tool-icon">⚡</span>
+          <h3>Automatización</h3>
+          <p class="task">Apoya la orquestación de tareas repetitivas.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Publicación programada en redes con adaptación de formato por canal.
+          </div>
+        </div>
+
+        <div class="glass tool-card fade-in">
+          <div class="tool-num">H · ACCESIBILIDAD</div>
+          <span class="tool-icon">♿</span>
+          <h3>Accesibilidad</h3>
+          <p class="task">Apoya la adaptación de contenido a distintos formatos.</p>
+          <div class="example">
+            <strong>Ejemplo profesional</strong>
+            Transcripción y subtítulos automáticos para que un video llegue a más personas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Analítica de datos ====== -->
+  <section id="analitica">
+    <div class="container">
+      <span class="section-tag">06 · Analítica</span>
+      <h2 class="section-title">Analítica de datos y seguimiento de audiencias</h2>
+      <p class="section-intro">Medir es la base para mejorar. La IA permite transformar grandes volúmenes de interacciones en decisiones concretas de campaña.</p>
+
+      <div class="analytics-wrap">
+        <div class="glass analytics-main fade-in">
+          <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 14px;">¿Qué se mide?</h3>
+          <p style="font-size: 15px; color: var(--text-secondary);">Las plataformas recolectan señales de comportamiento que, procesadas con IA, revelan patrones imposibles de ver a simple vista.</p>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-num">↻</div>
+              <div class="metric-label">Intentos</div>
+            </div>
+            <div class="metric">
+              <div class="metric-num">⏱</div>
+              <div class="metric-label">Tiempos de resolución</div>
+            </div>
+            <div class="metric">
+              <div class="metric-num">🖐</div>
+              <div class="metric-label">Interacciones</div>
+            </div>
+            <div class="metric">
+              <div class="metric-num">📡</div>
+              <div class="metric-label">Alcance</div>
+            </div>
+          </div>
+
+          <p style="font-size: 14px; color: var(--text-secondary); margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <strong style="color: var(--accent-3);">¿Cómo se usa?</strong> Estos indicadores permiten identificar cuellos de botella en un embudo, anticipar abandono, ajustar mensajes según segmento y optimizar el presupuesto hacia lo que realmente conecta con la audiencia.
+          </p>
+        </div>
+
+        <div class="glass privacy-note fade-in">
+          <div class="note-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Privacidad y anonimización
+          </div>
+          <p>Los datos deben tratarse de forma agregada y anonimizada: sin identificadores personales, sin trazabilidad individual innecesaria.</p>
+          <p>El consentimiento informado, la minimización de datos y el cumplimiento legal (por ejemplo, GDPR o leyes locales) no son opcionales.</p>
+          <p style="color: var(--accent-3); font-weight: 600; font-size: 13px;">Regla de oro: ningún insight justifica exponer a una persona.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Riesgos éticos ====== -->
+  <section id="riesgos">
+    <div class="container">
+      <span class="section-tag">07 · Ética</span>
+      <h2 class="section-title">Riesgos éticos del uso de IA</h2>
+      <p class="section-intro">Seis frentes críticos que conviene tener siempre presentes, con una recomendación concreta de uso responsable para cada uno.</p>
+
+      <div class="risks-grid">
+        <div class="glass risk-card fade-in">
+          <div class="risk-head">
+            <div class="risk-icon">⚖️</div>
+            <h4>Sesgos</h4>
+          </div>
+          <p class="risk-desc">Los modelos reproducen prejuicios presentes en los datos con los que fueron entrenados.</p>
+          <div class="rec">
+            <strong>Recomendación</strong>
+            Auditar resultados con personas diversas antes de publicar y revisar casos límite.
+          </div>
+        </div>
+
+        <div class="glass risk-card fade-in">
+          <div class="risk-head">
+            <div class="risk-icon">🔒</div>
+            <h4>Privacidad</h4>
+          </div>
+          <p class="risk-desc">Datos personales pueden filtrarse o ser usados para entrenamiento sin consentimiento.</p>
+          <div class="rec">
+            <strong>Recomendación</strong>
+            Anonimizar, minimizar y obtener consentimiento explícito antes de procesar datos.
+          </div>
+        </div>
+
+        <div class="glass risk-card fade-in">
+          <div class="risk-head">
+            <div class="risk-icon">©️</div>
+            <h4>Copyright</h4>
+          </div>
+          <p class="risk-desc">La procedencia de los contenidos generados no siempre es clara ni libre de derechos.</p>
+          <div class="rec">
+            <strong>Recomendación</strong>
+            Verificar licencias, citar fuentes y evitar uso comercial de salidas dudosas.
+          </div>
+        </div>
+
+        <div class="glass risk-card fade-in">
+          <div class="risk-head">
+            <div class="risk-icon">⚠️</div>
+            <h4>Errores</h4>
+          </div>
+          <p class="risk-desc">Las "alucinaciones" presentan información falsa con apariencia de certeza.</p>
+          <div class="rec">
+            <strong>Recomendación</strong>
+            Verificar siempre con fuentes primarias antes de difundir cualquier afirmación.
+          </div>
+        </div>
+
+        <div class="glass risk-card fade-in">
+          <div class="risk-head">
+            <div class="risk-icon">🔗</div>
+            <h4>Dependencia</h4>
+          </div>
+          <p class="risk-desc">Delegar demasiado erosiona el criterio y la capacidad profesional propia.</p>
+          <div class="rec">
+            <strong>Recomendación</strong>
+            Mantener juicio crítico y nunca delegar decisiones clave sin revisión humana.
+          </div>
+        </div>
+
+        <div class="glass risk-card fade-in">
+          <div class="risk-head">
+            <div class="risk-icon">🎭</div>
+            <h4>Desinformación</h4>
+          </div>
+          <p class="risk-desc">Contenidos sintéticos pueden confundirse con reales y viralizar mentiras.</p>
+          <div class="rec">
+            <strong>Recomendación</strong>
+            Marcar lo generado por IA y educar a la audiencia sobre cómo reconocerlo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Chatbots ====== -->
+  <section id="chatbots">
+    <div class="container">
+      <span class="section-tag">08 · Conversación</span>
+      <h2 class="section-title">Automatización y asistentes conversacionales</h2>
+      <p class="section-intro">Cuando un chatbot está bien diseñado, no reemplaza a un humano: lo libera para lo que sí necesita criterio.</p>
+
+      <div class="glass chatbot-intro fade-in">
+        <h3>¿Qué es un chatbot?</h3>
+        <p>Un chatbot es una interfaz conversacional que guía a la persona usuaria <strong style="color: var(--accent-3);">paso a paso</strong> a través de una tarea: pedir un dato, validar una respuesta, ofrecer una pista o derivar a un humano. En comunicación, se usa para atención al cliente, onboarding, encuestas, formación y soporte a decisiones.</p>
+
+        <div class="chatbot-demo">
+          <div class="chat-msg bot">¿En qué te puedo ayudar hoy?</div>
+          <div class="chat-msg user">Necesito transcribir una entrevista</div>
+          <div class="chat-msg bot">Perfecto. Sube el archivo de audio y te muestro el progreso en tiempo real.</div>
+          <div class="chat-msg user">¿Puedo editarlo después?</div>
+          <div class="chat-msg bot">Sí, te entrego el texto con marcas de tiempo para que ajustes lo que quieras.</div>
+        </div>
+      </div>
+
+      <div class="practice-grid">
+        <div class="glass practice-card good fade-in">
+          <div class="practice-head">
+            <div class="practice-icon">✓</div>
+            <h3>Buenas prácticas</h3>
+          </div>
+          <ul class="practice-list">
+            <li>Aceptar variantes de formato: "042", "0 4 2" o "cuatro dos" deben interpretarse igual.</li>
+            <li>Dar retroalimentación precisa y honesta: explicar qué falló y por qué, sin adornos.</li>
+            <li>Mantener supervisión humana disponible para derivar cuando el caso lo requiera.</li>
+            <li>Confirmar el contexto antes de avanzar al siguiente paso.</li>
+          </ul>
+        </div>
+
+        <div class="glass practice-card bad fade-in">
+          <div class="practice-head">
+            <div class="practice-icon">✗</div>
+            <h3>Señales de alerta</h3>
+          </div>
+          <ul class="practice-list">
+            <li>Rigidez que frustra: rechaza respuestas válidas por un formato menor.</li>
+            <li>Falsa seguridad del tipo "¡casi!" cuando en realidad el error fue grave.</li>
+            <li>Pistas automáticas falsas que confunden más de lo que ayudan.</li>
+            <li>Tonos de voz que apuran o culpan a la persona usuaria ("vamos, es fácil").</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Accesibilidad ====== -->
+  <section id="accesibilidad">
+    <div class="container">
+      <span class="section-tag">09 · Accesibilidad</span>
+      <h2 class="section-title">Accesibilidad, transcripciones y subtítulos</h2>
+      <p class="section-intro">Adaptar el contenido a distintos formatos equivalentes sin perder la esencia del desafío es la base de una comunicación realmente inclusiva.</p>
+
+      <div class="access-grid">
+        <div class="glass access-card fade-in">
+          <div class="access-icon">🔄</div>
+          <h3>Formatos equivalentes</h3>
+          <p>Mismo contenido, varios canales: texto, audio, imagen y video. La esencia se mantiene; el soporte se adapta a quien lo consume.</p>
+        </div>
+
+        <div class="glass access-card fade-in">
+          <div class="access-icon">🎵</div>
+          <h3>Describir matices</h3>
+          <p>Indicar ritmo, pausas, énfasis y tono emocional. No basta con transcribir palabras: hay que comunicar cómo se dicen.</p>
+        </div>
+
+        <div class="glass access-card fade-in">
+          <div class="access-icon">📉</div>
+          <h3>Evitar saturación textual</h3>
+          <p>Demasiado texto en pantalla cansa y confunde. Sintetizar, jerarquizar y dejar respirar al contenido visual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== UNESCO ====== -->
+  <section id="unesco">
+    <div class="container">
+      <span class="section-tag">10 · Marco ético</span>
+      <h2 class="section-title">Principios éticos UNESCO para la IA</h2>
+      <p class="section-intro">Cinco principios orientadores adoptados por la UNESCO como base para un uso responsable de la inteligencia artificial.</p>
+
+      <div class="unesco-grid">
+        <div class="glass unesco-card fade-in">
+          <div class="unesco-num">01</div>
+          <h4>Transparencia</h4>
+          <p>Quién decide, con qué datos y con qué objetivo debe ser explicable y auditable.</p>
+        </div>
+        <div class="glass unesco-card fade-in">
+          <div class="unesco-num">02</div>
+          <h4>Equidad</h4>
+          <p>Garantizar que la IA no profundice desigualdades ni reproduzca discriminación.</p>
+        </div>
+        <div class="glass unesco-card fade-in">
+          <div class="unesco-num">03</div>
+          <h4>Protección de la privacidad</h4>
+          <p>Los datos personales son de las personas: consentimiento, minimización y control.</p>
+        </div>
+        <div class="glass unesco-card fade-in">
+          <div class="unesco-num">04</div>
+          <h4>Sostenibilidad</h4>
+          <p>La IA tiene un costo ambiental real: energía, agua y hardware deben considerarse.</p>
+        </div>
+        <div class="glass unesco-card fade-in">
+          <div class="unesco-num">05</div>
+          <h4>Supervisión humana</h4>
+          <p>Las decisiones de impacto deben quedar siempre bajo responsabilidad humana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Reflexión ====== -->
+  <section class="reflection" id="reflexion">
+    <div class="glass reflection-card fade-in">
+      <div class="quote">"</div>
+      <p class="reflection-text">
+        La IA no nos libera de pensar: nos exige pensar mejor. Usarla con criterio crítico, creatividad y ética es lo que marca la diferencia entre quien comunica y quien realmente conecta.
+      </p>
+      <div class="reflection-author">Cierre · Semana 1</div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="glass footer-glass">
+      <div class="footer-name">Cecilia Barrantes Cordova</div>
+      <div class="footer-sub">Fundamentos de IA y Big Data en la Comunicación</div>
+      <div class="footer-meta">Semana 1 · Introducción a la IA</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth scroll for hero CTA
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Subtle parallax on orbs
+    const orbs = document.querySelectorAll('.orb');
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      orbs.forEach((orb, i) => {
+        const factor = (i + 1) * 0.3;
+        orb.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+      });
+    });
+  </script>
+</body>
+</html>
